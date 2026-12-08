@@ -34,8 +34,11 @@ function FallingPapers({seconds, unit, foreground}: {seconds: number; unit: numb
         const id = layer.start + n;
         const seeded = (key: string) => random(`paper-${id}-${key}`);
         const y = ((seeded('y') * 1600 + seconds * (42 + seeded('speed') * 120)) % 1600) - 140;
-        const x = seeded('x') * 850 - 68 + Math.sin(seconds * 1.7 + id) * (8 + seeded('sway') * 38);
         const size = layer.size * (.68 + seeded('size') * .85);
+        const baseX = foreground
+          ? id % 2 ? 650 + seeded('x') * 104 : 22 - size + seeded('x') * 88
+          : seeded('x') * 850 - 68;
+        const x = baseX + Math.sin(seconds * 1.7 + id) * (8 + seeded('sway') * 38);
         const angle = seeded('angle') * 220 - 110 + seconds * (-54 + seeded('spin') * 112);
         const tilt = Math.sin(seconds * (1.1 + seeded('tilt')) + id) * 63;
         const reverse = seeded('face') > .67;
